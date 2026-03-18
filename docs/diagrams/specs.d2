@@ -1,0 +1,165 @@
+"""
+SDD Workflow.
+"""
+
+# Layout
+direction: right
+
+# Reusable classes
+classes: {
+    # Custom agents
+    agent: {
+        label: Agent
+        shape: image
+        icon: ../pics/robot.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # File
+    file: {
+        label: File
+        shape: image
+        icon: ../pics/file.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # Template
+    template: {
+        label: Template
+        shape: image
+        icon: ../pics/template.svg
+        style: {
+            font-size: 35
+        }
+    }
+}
+
+# End user
+user: {
+  label: End User
+  shape: image
+  icon: ../pics/user.svg
+  style: {
+    font-size: 35
+  }
+}
+
+# Artifacts
+const.class: file
+const.label: Constitution Files
+
+specfile.class: file
+specfile.label: spec.md
+
+manifest.class: file
+manifest.label: manifest.md
+
+checklist.class: file
+checklist.label: requirements.md
+
+questions.class: file
+questions.label: spec-questions.md
+
+# Templates
+templates {
+  grid-rows: 2
+  grid-gap: 10
+  label: "" 
+  style: { 
+    opacity: 0.5
+    font-size: 35
+  }
+
+  questionstemplate.class: template
+  questionstemplate.label: spec-questions.template.md
+
+  manemplate.class: template
+  manemplate.label: manifest.template.md
+
+  spectemplate.class: template
+  spectemplate.label: spec.template.md
+}
+
+# Agent steps
+# Spec
+spec.class: agent
+spec.label: Specify
+
+
+# Workflow
+# Prepare constitution
+user -> const: 1. Prepare constitution {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+# Trigger spec agent
+user -> spec: 2. Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+spec <- templates: 3. Load templates {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+user <-> spec: 4. Ask/Answer questions {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+spec -> questions: 5. Write questions {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+spec -> specfile: 6. Generate specs {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+spec -> checklist: 7. Generate checklist {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+spec -> manifest: 8. Create manifest {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+user <-> checklist: 9. Review/update checklist {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}

@@ -1,0 +1,159 @@
+"""
+SDD Workflow.
+"""
+
+# Layout
+direction: right
+
+# Reusable classes
+classes: {
+    # Custom agents
+    agent: {
+        label: Agent
+        shape: image
+        icon: ../pics/robot.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # File
+    file: {
+        label: File
+        shape: image
+        icon: ../pics/file.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # Template
+    template: {
+        label: Template
+        shape: image
+        icon: ../pics/template.svg
+        style: {
+            font-size: 35
+        }
+    }
+}
+
+# End user
+user: {
+  label: End User
+  shape: image
+  icon: ../pics/user.svg
+  style: {
+    font-size: 35
+  }
+}
+
+# Artifacts
+const.class: file
+const.label: Constitution Files
+
+manifest.class: file
+manifest.label: manifest.md
+
+planfile.class: file
+planfile.label: plan.md
+
+architecture.class: file
+architecture.label: architecture.md
+
+tasks.class: file
+tasks.label: tasks.md
+
+# Source
+source: {
+    label: Source code
+    shape: image
+    icon: ../pics/code.svg
+    style: {
+        font-size: 35
+    }
+}
+
+# Designs
+designs {
+  grid-rows: 2
+  grid-gap: 10
+  label: "" 
+  style: { 
+    opacity: 0.5
+    font-size: 35
+  }
+
+  design01.class: file
+  design01.label: contracts.md
+
+  design02.class: file
+  design02.label: data-model.md
+
+  design03.class: file
+  design03.label: research.md
+}
+
+# Agent steps
+agent.class: agent
+agent.label: Implement
+
+# Workflow
+# Trigger agent
+user -> agent: 1. Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+agent <- manifest: 2. Load manifest {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- planfile: 3. Load plan {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- architecture: 5. Load architecture {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- tasks: 6. Load tasks {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- const: 7. Load constitutions {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- designs: 8. Load designs {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent -> source: 8. Generate source code {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}

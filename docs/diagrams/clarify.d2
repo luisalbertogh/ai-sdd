@@ -1,0 +1,93 @@
+"""
+SDD Workflow.
+"""
+
+# Layout
+direction: right
+
+# Reusable classes
+classes: {
+    # Custom agents
+    agent: {
+        label: Agent
+        shape: image
+        icon: ../pics/robot.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # File
+    file: {
+        label: File
+        shape: image
+        icon: ../pics/file.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # Template
+    template: {
+        label: Template
+        shape: image
+        icon: ../pics/template.svg
+        style: {
+            font-size: 35
+        }
+    }
+}
+
+# End user
+user: {
+  label: End User
+  shape: image
+  icon: ../pics/user.svg
+  style: {
+    font-size: 35
+  }
+}
+
+# Artifacts
+specfile.class: file
+specfile.label: spec.md
+
+
+# Agent steps
+# Spec
+agent.class: agent
+agent.label: Clarify
+
+
+# Workflow
+# Trigger agent
+user -> agent: 1. Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+agent <- specfile: 2. Load specification {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <-> user: 3. Clear ambiguities {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+agent -> specfile: 4. Update specification {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}

@@ -1,0 +1,153 @@
+"""
+SDD Workflow.
+"""
+
+# Layout
+direction: right
+
+# Reusable classes
+classes: {
+    # Custom agents
+    agent: {
+        label: Agent
+        shape: image
+        icon: ../pics/robot.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # File
+    file: {
+        label: File
+        shape: image
+        icon: ../pics/file.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # Template
+    template: {
+        label: Template
+        shape: image
+        icon: ../pics/template.svg
+        style: {
+            font-size: 35
+        }
+    }
+}
+
+# End user
+user: {
+  label: End User
+  shape: image
+  icon: ../pics/user.svg
+  style: {
+    font-size: 35
+  }
+}
+
+# Artifacts
+const.class: file
+const.label: Constitution Files
+
+specfile.class: file
+specfile.label: spec.md
+
+manifest.class: file
+manifest.label: manifest.md
+
+planfile.class: file
+planfile.label: plan.md
+
+architecture.class: file
+architecture.label: architecture.md
+
+designfiles.class: file
+designfiles.label: Contracts, data-model, research
+
+# Templates
+templates {
+  grid-rows: 3
+  grid-gap: 5
+  label: "" 
+  style: { 
+    opacity: 0.5
+    font-size: 35
+  }
+
+  plantemp.class: template
+  plantemp.label: plan.template.md
+
+  archtemp.class: template
+  archtemp.label: architecture-plan.template.md
+}
+
+# Agent steps
+agent.class: agent
+agent.label: Plan
+
+
+# Workflow
+# Trigger agent
+user -> agent: 1. Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+agent <- templates: 2. Load templates {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- const: 3. Load constitutions {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- specfile: 4. Load specifications {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <-> manifest: 5. Load/Update manifest {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+agent -> planfile: 6. Generate plan {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+agent -> architecture: 7. Generate architecuture design {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+agent -> designfiles: 8. Generate other designs {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}

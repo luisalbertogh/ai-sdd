@@ -1,0 +1,242 @@
+"""
+SDD Workflow.
+"""
+
+# Layout
+direction: down
+
+# Reusable classes
+classes: {
+    # Custom agents
+    agent: {
+        label: Agent
+        shape: image
+        icon: ../pics/robot.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # File
+    file: {
+        label: File
+        shape: image
+        icon: ../pics/file.svg
+        style: {
+            font-size: 35
+        }
+    }
+}
+
+# End user
+user: {
+  label: End User
+  shape: image
+  icon: ../pics/user.svg
+  style: {
+    font-size: 35
+  }
+}
+
+# Artifacts
+# Constitutions
+const.class: file
+const.label: 1. Constitution
+
+# Specs
+specfile.class: file
+specfile.label: Specifications
+
+# Plan
+planfile.class: file
+planfile.label: Plan & Design
+
+# Tasks
+checklistfile.class: file
+checklistfile.label: Checklist
+
+# Tasks
+taskfile.class: file
+taskfile.label: Tasks List
+
+# Implementation
+source.class: file
+source.label: Source Code
+
+# Report
+report: {
+    label: Report
+    shape: image
+    icon: ../pics/analytics.svg
+    style: {
+        font-size: 35
+    }
+}
+
+# Source
+source: {
+    label: Source code
+    shape: image
+    icon: ../pics/code.svg
+    style: {
+        font-size: 35
+    }
+}
+
+# Agent steps
+# Spec
+spec.class: agent
+spec.label: 2. Spec
+
+# Clarify
+clarify.class: agent
+clarify.label: 3. Clarify
+
+# Plan
+plan.class: agent
+plan.label: 4. Plan
+
+# Checklist
+checklist.class: agent
+checklist.label: 5. Checklist
+
+# Tasks
+tasks.class: agent
+tasks.label: 6. Tasks
+
+# Analyze
+analyze.class: agent
+analyze.label: 7. Analyze
+
+# Implement
+implement.class: agent
+implement.label: 8. Implement
+
+# Workflow
+# Prepare constitution
+user -> const: Prepare constitution {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+# Spec
+user -> spec: Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+user -> spec: Answer questions {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+spec -> specfile: Create specs {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+# Clarify
+user -> clarify: Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+clarify -> specfile: Update specs {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+# Plan
+user -> plan: Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+plan -> planfile: Create plan {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+# Checklist
+user -> checklist: Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+checklist -> checklistfile: Create checklists {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+# Tasks
+user -> tasks: Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+tasks -> taskfile: Create tasks list {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+# Analyze
+user -> analyze: Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+analyze -> report: Create analysis report {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+# Implement
+user -> implement: Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+implement -> source: Implement code {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}

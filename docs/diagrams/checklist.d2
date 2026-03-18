@@ -1,0 +1,147 @@
+"""
+SDD Workflow.
+"""
+
+# Layout
+direction: right
+
+# Reusable classes
+classes: {
+    # Custom agents
+    agent: {
+        label: Agent
+        shape: image
+        icon: ../pics/robot.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # File
+    file: {
+        label: File
+        shape: image
+        icon: ../pics/file.svg
+        style: {
+            font-size: 35
+        }
+    }
+
+    # Template
+    template: {
+        label: Template
+        shape: image
+        icon: ../pics/template.svg
+        style: {
+            font-size: 35
+        }
+    }
+}
+
+# End user
+user: {
+  label: End User
+  shape: image
+  icon: ../pics/user.svg
+  style: {
+    font-size: 35
+  }
+}
+
+# Artifacts
+specfile.class: file
+specfile.label: spec.md
+
+manifest.class: file
+manifest.label: manifest.md
+
+planfile.class: file
+planfile.label: plan.md
+
+architecture.class: file
+architecture.label: architecture.md
+
+checktemplate.class: file
+checktemplate.label: checklist.template.md
+
+# Checklists
+checklists {
+  grid-rows: 2
+  grid-gap: 5
+  label: "" 
+  style: { 
+    opacity: 0.5
+    font-size: 35
+  }
+
+  checklist01.class: file
+  checklist01.label: domain01.md
+
+  checklist02.class: file
+  checklist02.label: domain02.md
+}
+
+# Agent steps
+agent.class: agent
+agent.label: Checklist
+
+# Workflow
+# Trigger agent
+user -> agent: 1. Trigger {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: green
+  }
+}
+
+agent <- manifest: 2. Load manifest {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- specfile: 3. Load specifications {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- planfile: 4. Load plan {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- architecture: 5. Load architecture {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent <- checktemplate: 6. Load checklist template {
+  style: {
+    font-size: 35
+    animated: true
+  }
+}
+
+agent -> checklists: 7. Write checklists {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
+
+user <-> checklists: 8. Review/update checklists {
+  style: {
+    font-size: 35
+    animated: true
+    stroke: red
+  }
+}
